@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVoyager - Responsible Tourism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2F4F4F;
+            --secondary-color: #3CB371;
+            --accent-color: #FFA500;
+            --light-color: #F5F5F5;
+            --dark-color: #333;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-color);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Main Content Area */
+        main {
+            flex: 1;
+            padding-top: 100px;
+        }
+        
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 40px 0;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            background: linear-gradient(rgba(47, 79, 79, 0.8), rgba(47, 79, 79, 0.8)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e59400;
+            transform: translateY(-3px);
+        }
+        
+        /* Quiz Meter */
+        .quiz-meter-container {
+            background-color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .quiz-meter {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meter-visual {
+            width: 100%;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500, #3CB371);
+            border-radius: 20px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .meter-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .meter-labels span {
+            font-size: 14px;
+            color: var(--dark-color);
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            background-color: white;
+            padding: 60px 0;
+        }
+        
+        .quiz {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question {
+            margin-bottom: 30px;
+        }
+        
+        .question h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #eaf7ea;
+            border-color: var(--secondary-color);
+        }
+        
+        .option.selected {
+            background-color: #d4edda;
+            border-color: var(--secondary-color);
+        }
+        
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* Results Section */
+        .results-container {
+            background-color: white;
+            padding: 60px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .results {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-display {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+        
+        .result-message {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .result-description {
+            text-align: left;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Content Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+        }
+        
+        /* Coming Soon */
+        .coming-soon {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .coming-soon h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" data-page="home">EcoVoyager</a>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="destinations">Destinations</a></li>
+                    <li><a href="#" data-page="tips">Travel Tips</a></li>
+                    <li><a href="#" data-page="blog">Blog</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <h1>Discover Your Travel Impact</h1>
+                    <p>Take our quiz to find out how sustainable your travel habits are and get personalized tips to become a more responsible traveler.</p>
+                    <a href="#quiz" class="btn">Start Quiz Now</a>
+                </div>
+            </div>
+
+            <!-- Quiz Meter -->
+            <div class="quiz-meter-container">
+                <div class="container">
+                    <h2>Your Sustainable Travel Meter</h2>
+                    <div class="quiz-meter">
+                        <div class="meter-visual">
+                            <div class="meter-fill" id="meterFill"></div>
+                        </div>
+                        <div class="meter-labels">
+                            <span>Beginner</span>
+                            <span>Intermediate</span>
+                            <span>Advanced</span>
+                            <span>Eco Expert</span>
+                        </div>
+                        <p>Start the quiz to see where you stand and how you can improve your travel habits!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="quiz-container" id="quiz">
+                <div class="container">
+                    <div class="quiz">
+                        <h2>Sustainable Travel Quiz</h2>
+                        <p>Answer these 10 questions to evaluate your travel habits and get personalized recommendations.</p>
+                        
+                        <div class="question" id="question1">
+                            <h3>Question 1: How do you typically choose your travel destinations?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">Based on popularity and Instagrammability</div>
+                                <div class="option" data-value="2">A mix of popular and off-the-beaten-path locations</div>
+                                <div class="option" data-value="3">Mostly less-visited destinations to avoid overtourism</div>
+                                <div class="option" data-value="4">Exclusively destinations known for sustainable practices</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question2" style="display: none;">
+                            <h3>Question 2: What type of accommodation do you usually book?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">Large international hotel chains</div>
+                                <div class="option" data-value="2">Mix of hotels and local accommodations</div>
+                                <div class="option" data-value="3">Mostly locally-owned accommodations</div>
+                                <div class="option" data-value="4">Eco-lodges or certified sustainable accommodations</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question3" style="display: none;">
+                            <h3>Question 3: How do you typically get to your destination?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">Always by plane, regardless of distance</div>
+                                <div class="option" data-value="2">Mostly by plane, but sometimes train for shorter distances</div>
+                                <div class="option" data-value="3">I consider train or bus options for medium distances</div>
+                                <div class="option" data-value="4">I always choose the most sustainable transport option available</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question4" style="display: none;">
+                            <h3>Question 4: What's your approach to packing?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I often overpack and buy what I forget at my destination</div>
+                                <div class="option" data-value="2">I try to pack appropriately but sometimes overpack</div>
+                                <div class="option" data-value="3">I pack light and bring reusable items</div>
+                                <div class="option" data-value="4">I pack ultra-light with sustainable products and zero-waste kits</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question5" style="display: none;">
+                            <h3>Question 5: How do you interact with local wildlife during travels?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I enjoy attractions that allow close interaction with animals</div>
+                                <div class="option" data-value="2">I sometimes visit ethical sanctuaries but also popular attractions</div>
+                                <div class="option" data-value="3">I only observe wildlife in natural settings from a distance</div>
+                                <div class="option" data-value="4">I actively choose wildlife experiences that support conservation</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question6" style="display: none;">
+                            <h3>Question 6: How do you support local economies when traveling?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I mostly eat at international chain restaurants</div>
+                                <div class="option" data-value="2">I mix chain restaurants with some local eateries</div>
+                                <div class="option" data-value="3">I primarily eat at locally-owned restaurants</div>
+                                <div class="option" data-value="4">I seek out locally-owned businesses for all my needs</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question7" style="display: none;">
+                            <h3>Question 7: What's your approach to waste management while traveling?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I don't pay much attention to waste disposal</div>
+                                <div class="option" data-value="2">I recycle when convenient facilities are available</div>
+                                <div class="option" data-value="3">I actively reduce waste and recycle whenever possible</div>
+                                <div class="option" data-value="4">I travel with zero-waste kits and follow a leave-no-trace philosophy</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question8" style="display: none;">
+                            <h3>Question 8: How do you approach cultural experiences?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I mostly stick to tourist areas and experiences</div>
+                                <div class="option" data-value="2">I sometimes venture beyond tourist areas</div>
+                                <div class="option" data-value="3">I make an effort to learn about and respect local customs</div>
+                                <div class="option" data-value="4">I deeply research local customs and participate in authentic cultural experiences</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question9" style="display: none;">
+                            <h3>Question 9: How do you minimize your carbon footprint while traveling?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I don't consider my carbon footprint when traveling</div>
+                                <div class="option" data-value="2">I occasionally choose greener options when convenient</div>
+                                <div class="option" data-value="3">I actively try to reduce my carbon footprint</div>
+                                <div class="option" data-value="4">I carbon-offset all my travels and choose the most sustainable options</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question" id="question10" style="display: none;">
+                            <h3>Question 10: How do you approach travel planning and duration?</h3>
+                            <div class="options">
+                                <div class="option" data-value="1">I take multiple short trips to different destinations</div>
+                                <div class="option" data-value="2">I mix short and longer trips depending on my schedule</div>
+                                <div class="option" data-value="3">I prefer longer stays in fewer destinations to reduce travel impact</div>
+                                <div class="option" data-value="4">I practice slow travel, staying extended periods in each location</div>
+                            </div>
+                        </div>
+                        
+                        <div class="email-capture" id="emailCapture" style="display: none;">
+                            <h3>Almost there! Enter your email to see your results and get your personalized sustainability report</h3>
+                            <input type="email" id="userEmail" placeholder="Your email address" style="padding: 12px; width: 100%; margin: 15px 0; border: 1px solid #ddd; border-radius: 4px;">
+                            <button class="btn" id="submitEmail">Get My Results</button>
+                        </div>
+                        
+                        <div class="quiz-nav">
+                            <button class="btn" id="prevBtn" style="display: none; background-color: #6c757d;">Previous</button>
+                            <button class="btn" id="nextBtn">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="resultsSection">
+                <div class="container">
+                    <div class="results">
+                        <h2>Your Sustainable Travel Score</h2>
+                        <div class="score-display" id="finalScore">72</div>
+                        <div class="result-message" id="resultMessage">You're a Conscious Traveler!</div>
+                        <div class="result-description" id="resultDescription">
+                            <p>You're making good choices but there's room for improvement. You sometimes consider sustainable options but don't always prioritize them. With a few changes, you could significantly reduce your travel footprint.</p>
+                            <p>Based on your answers, we recommend:</p>
+                            <ul>
+                                <li>Choosing direct flights whenever possible to reduce carbon emissions</li>
+                                <li>Packing a reusable water bottle and utensils to minimize plastic waste</li>
+                                <li>Staying at least 3 nights in each destination to reduce transportation impacts</li>
+                                <li>Seeking out locally-owned accommodations and restaurants</li>
+                            </ul>
+                        </div>
+                        <button class="btn" id="downloadPDF">Download Your Report</button>
+                        <button class="btn" id="retakeQuiz" style="background-color: #6c757d;">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page-section">
+            <div class="container">
+                <h2 class="page-title">About EcoVoyager</h2>
+                <div class="page-content">
+                    <p>EcoVoyager is dedicated to promoting responsible tourism practices around the world through education and community engagement. We believe that travel can be a force for good when done responsibly.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>To empower travelers with the knowledge and tools they need to make sustainable choices, reduce their environmental impact, and support local communities while exploring the world.</p>
+                    
+                    <h3>Our Vision</h3>
+                    <p>A world where tourism benefits both travelers and destinations, preserving natural and cultural heritage for future generations.</p>
+                    
+                    <h3>Our Team</h3>
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Sarah Johnson</h3>
+                                <p>Founder & Sustainability Expert</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-1.2.1&auto=format&fit=crop&w=644&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Michael Chen</h3>
+                                <p>Travel Research Director</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Priya Sharma</h3>
+                                <p>Community Outreach Coordinator</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Page -->
+        <section id="destinations" class="page-section">
+            <div class="container">
+                <h2 class="page-title">Sustainable Destinations</h2>
+                <div class="page-content">
+                    <p>Discover amazing places around the world that are leading the way in sustainable tourism practices.</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Costa Rica</h3>
+                                <p>Pioneer in ecotourism with extensive national parks and commitment to renewable energy.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Learn More</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1349&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Slovenia</h3>
+                                <p>Green destination with focus on sustainable practices and preservation of natural resources.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Learn More</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Bhutan</h3>
+                                <p>Carbon-negative country that measures success through Gross National Happiness.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Tips Page -->
+        <section id="tips" class="page-section">
+            <div class="container">
+                <h2 class="page-title">Sustainable Travel Tips</h2>
+                <div class="page-content">
+                    <p>Practical advice to help you reduce your environmental impact while traveling and make a positive contribution to the places you visit.</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1587132137058-ceb6decbba70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Pack Light & Right</h3>
+                                <p>Bring reusable items, eco-friendly toiletries, and only what you truly need to reduce weight and waste.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1593537612373-cc7c5e47624e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Choose Sustainable Accommodation</h3>
+                                <p>Look for eco-certified hotels, locally-owned guesthouses, or homestays that support the community.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Support Local Economy</h3>
+                                <p>Eat at local restaurants, buy from local artisans, and hire local guides to ensure your money benefits the community.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Page -->
+        <section id="blog" class="page-section">
+            <div class="container">
+                <h2 class="page-title">EcoVoyager Blog</h2>
+                <div class="page-content">
+                    <p>Stay updated with the latest sustainable travel trends, destination guides, and eco-friendly travel tips.</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>10 Ways to Reduce Plastic While Traveling</h3>
+                                <p>Practical tips to minimize your plastic footprint on your next adventure.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Read More</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>The Rise of Regenerative Tourism</h3>
+                                <p>How travelers can leave places better than they found them.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Read More</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                            <div class="card-content">
+                                <h3>Community-Based Tourism: A Win-Win Approach</h3>
+                                <p>How responsible travel can support local communities and preserve cultures.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page-section">
+            <div class="container">
+                <h2 class="page-title">Contact Us</h2>
+                <div class="page-content">
+                    <p>Have questions about sustainable travel or want to collaborate with us? Get in touch!</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Send Us a Message</h3>
+                                <form id="contactForm">
+                                    <div class="form-group">
+                                        <label for="name">Your Name</label>
+                                        <input type="text" id="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Your Email</label>
+                                        <input type="email" id="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="message">Your Message</label>
+                                        <textarea id="message" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Contact Information</h3>
+                                <p><strong>Email:</strong> info@ecovoyager.com</p>
+                                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                                <p><strong>Address:</strong> 123 Green Street, Eco City, EC 12345</p>
+                                
+                                <h3 style="margin-top: 30px;">Follow Us</h3>
+                                <div class="social-links">
+                                    <a href="#">FB</a>
+                                    <a href="#">IG</a>
+                                    <a href="#">TW</a>
+                                    <a href="#">YT</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Page -->
+        <section id="resources" class="page-section">
+            <div class="container">
+                <h2 class="page-title">Resources</h2>
+                <div class="page-content">
+                    <p>Helpful resources to deepen your understanding of sustainable tourism and make more responsible travel choices.</p>
+                    
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Eco-Certifications Guide</h3>
+                                <p>Learn how to identify genuinely sustainable accommodations and tour operators through recognized certifications.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Download Guide</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Sustainable Packing Checklist</h3>
+                                <p>Everything you need to pack for an eco-friendly trip, from reusable items to ethical clothing.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Download Checklist</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Carbon Offset Calculator</h3>
+                                <p>Calculate your travel carbon footprint and learn how to offset it through verified programs.</p>
+                                <a href="#" class="btn" style="padding: 8px 16px; margin-top: 15px;">Calculate Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Page -->
+        <section id="faq" class="page-section">
+            <div class="container">
+                <h2 class="page-title">Frequently Asked Questions</h2>
+                <div class="page-content">
+                    <p>Find answers to common questions about sustainable travel and responsible tourism practices.</p>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>What is sustainable tourism?</h3>
+                            <p>Sustainable tourism is tourism that takes full account of its current and future economic, social and environmental impacts, addressing the needs of visitors, the industry, the environment, and host communities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-content">
+                            <h3>How can I be a more responsible traveler?</h3>
+                            <p>Some ways to be more responsible include: respecting local cultures, minimizing plastic waste, supporting local businesses, choosing eco-friendly accommodations, and offsetting your carbon emissions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-content">
+                            <h3>Does sustainable travel cost more?</h3>
+                            <p>Not necessarily. While some eco-friendly options may have higher upfront costs, many sustainable practices (like using public transportation, eating local food, and avoiding single-use plastics) can actually save you money.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EcoVoyager</h3>
+                    <p>Promoting responsible tourism practices around the world through education and community engagement.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="destinations">Sustainable Destinations</a></li>
+                        <li><a href="#" data-page="tips">Travel Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="blog">Blog</a></li>
+                        <li><a href="#" data-page="resources">Resources</a></li>
+                        <li><a href="#" data-page="faq">FAQ</a></li>
+                        <li><a href="#" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#">FB</a>
+                        <a href="#">IG</a>
+                        <a href="#">TW</a>
+                        <a href="#">YT</a>
+                    </div>
+                    <p style="margin-top: 20px;">Subscribe to our newsletter for sustainable travel tips</p>
+                    <input type="email" placeholder="Your email" style="padding: 10px; width: 100%; margin: 10px 0; border: none; border-radius: 4px;">
+                    <button class="btn" style="padding: 10px 20px; width: 100%;">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 EcoVoyager | Responsible Tourism Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-links a, .footer-links a');
+            const pageSections = document.querySelectorAll('.page-section');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mobileNav = document.querySelector('.nav-links');
+            
+            // Set up navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pageSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    mobileNav.classList.remove('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // Quiz functionality
+            const questions = document.querySelectorAll('.question');
+            const emailCapture = document.getElementById('emailCapture');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const submitEmail = document.getElementById('submitEmail');
+            const resultsSection = document.getElementById('resultsSection');
+            const meterFill = document.getElementById('meterFill');
+            const finalScore = document.getElementById('finalScore');
+            const resultMessage = document.getElementById('resultMessage');
+            const resultDescription = document.getElementById('resultDescription');
+            const downloadPDF = document.getElementById('downloadPDF');
+            const retakeQuiz = document.getElementById('retakeQuiz');
+            
+            let currentQuestion = 0;
+            let userScore = 0;
+            let userEmail = '';
+            let userAnswers = [];
+            
+            // Initialize quiz meter
+            updateMeter(0);
+            
+            // Next button event listener
+            nextBtn.addEventListener('click', function() {
+                // Check if an option is selected
+                const currentOptions = questions[currentQuestion].querySelectorAll('.option');
+                let selected = false;
+                let selectedValue = 0;
+                
+                currentOptions.forEach(option => {
+                    if (option.classList.contains('selected')) {
+                        selected = true;
+                        selectedValue = parseInt(option.getAttribute('data-value'));
+                        userScore += selectedValue;
+                        userAnswers.push(selectedValue);
+                    }
+                });
+                
+                if (!selected) {
+                    alert('Please select an answer to continue.');
+                    return;
+                }
+                
+                // Hide current question
+                questions[currentQuestion].style.display = 'none';
+                
+                // Show email capture after question 4
+                if (currentQuestion === 3) {
+                    emailCapture.style.display = 'block';
+                    nextBtn.style.display = 'none';
+                    return;
+                }
+                
+                // Move to next question or show results
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    questions[currentQuestion].style.display = 'block';
+                    
+                    // Show previous button after first question
+                    if (currentQuestion > 0) {
+                        prevBtn.style.display = 'block';
+                    }
+                    
+                    // Update meter
+                    updateMeter(userScore);
+                } else {
+                    // This is the last question, calculate results
+                    calculateResults();
+                }
+            });
+            
+            // Previous button event listener
+            prevBtn.addEventListener('click', function() {
+                // Hide email capture if going back from it
+                if (emailCapture.style.display === 'block') {
+                    emailCapture.style.display = 'none';
+                    nextBtn.style.display = 'block';
+                    questions[currentQuestion].style.display = 'block';
+                    return;
+                }
+                
+                // Subtract the score from the current question
+                if (userAnswers.length > 0) {
+                    userScore -= userAnswers.pop();
+                }
+                
+                // Hide current question
+                questions[currentQuestion].style.display = 'none';
+                
+                // Show previous question
+                currentQuestion--;
+                questions[currentQuestion].style.display = 'block';
+                
+                // Hide previous button if on first question
+                if (currentQuestion === 0) {
+                    prevBtn.style.display = 'none';
+                }
+                
+                // Update meter
+                updateMeter(userScore);
+            });
+            
+            // Option selection
+            questions.forEach(question => {
+                const options = question.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+            });
+            
+            // Email submission
+            submitEmail.addEventListener('click', function() {
+                const emailInput = document.getElementById('userEmail');
+                if (emailInput.value && isValidEmail(emailInput.value)) {
+                    userEmail = emailInput.value;
+                    // Continue to next question after email capture
+                    emailCapture.style.display = 'none';
+                    questions[currentQuestion].style.display = 'none';
+                    currentQuestion++;
+                    questions[currentQuestion].style.display = 'block';
+                    nextBtn.style.display = 'block';
+                    prevBtn.style.display = 'block';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+            
+            // Retake quiz
+            retakeQuiz.addEventListener('click', function() {
+                resetQuiz();
+            });
+            
+            // Download PDF
+            downloadPDF.addEventListener('click', function() {
+                const element = document.getElementById('resultsSection');
+                const opt = {
+                    margin: 1,
+                    filename: 'ecovoyager-sustainability-report.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                };
+                
+                html2pdf().set(opt).from(element).save();
+                
+                // In a real implementation, you would send the email here
+                console.log(`Sending PDF report to ${userEmail}`);
+                alert(`Your report has been generated and will be sent to ${userEmail}`);
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+            
+            // Helper functions
+            function updateMeter(score) {
+                // Max possible score is 40 (4 points per question × 10 questions)
+                const percentage = (score / 40) * 100;
+                meterFill.style.width = `${percentage}%`;
+            }
+            
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function calculateResults() {
+                // Hide quiz and show results
+                document.getElementById('quiz').style.display = 'none';
+                resultsSection.style.display = 'block';
+                
+                // Calculate final score (out of 100)
+                const finalScoreValue = Math.round((userScore / 40) * 100);
+                finalScore.textContent = finalScoreValue;
+                
+                // Set result message based on score
+                if (finalScoreValue >= 90) {
+                    resultMessage.textContent = "You're an Eco Travel Expert!";
+                    resultDescription.innerHTML = `
+                        <p>Wow! You're truly leading the way in sustainable travel. Your choices demonstrate a deep commitment to responsible tourism practices that benefit both the environment and local communities.</p>
+                        <p>Based on your answers, we recommend sharing your knowledge with others and considering:</p>
+                        <ul>
+                            <li>Mentoring other travelers on sustainable practices</li>
+                            <li>Participating in conservation voluntourism programs</li>
+                            <li>Advocating for sustainable policies with travel companies</li>
+                            <li>Documenting and sharing your experiences to inspire others</li>
+                        </ul>
+                    `;
+                } else if (finalScoreValue >= 70) {
+                    resultMessage.textContent = "You're a Conscious Traveler!";
+                    resultDescription.innerHTML = `
+                        <p>You're making good choices but there's room for improvement. You sometimes consider sustainable options but don't always prioritize them. With a few changes, you could significantly reduce your travel footprint.</p>
+                        <p>Based on your answers, we recommend:</p>
+                        <ul>
+                            <li>Choosing direct flights whenever possible to reduce carbon emissions</li>
+                            <li>Packing a reusable water bottle and utensils to minimize plastic waste</li>
+                            <li>Staying at least 3 nights in each destination to reduce transportation impacts</li>
+                            <li>Seeking out locally-owned accommodations and restaurants</li>
+                        </ul>
+                    `;
+                } else if (finalScoreValue >= 50) {
+                    resultMessage.textContent = "You're a Beginner Sustainable Traveler";
+                    resultDescription.innerHTML = `
+                        <p>You're starting to think about sustainable travel but haven't yet made it a priority. Don't worry - every journey begins with a single step, and we're here to help you along the way!</p>
+                        <p>Based on your answers, we recommend starting with:</p>
+                        <ul>
+                            <li>Offsetting your flight carbon emissions through certified programs</li>
+                            <li>Choosing one sustainable accommodation for your next trip</li>
+                            <li>Learning about the local culture and customs before visiting</li>
+                            <li>Supporting local businesses by eating at family-owned restaurants</li>
+                        </ul>
+                    `;
+                } else {
+                    resultMessage.textContent = "You're New to Sustainable Travel";
+                    resultDescription.innerHTML = `
+                        <p>You have plenty of opportunities to improve your travel habits. Sustainable travel isn't about perfection but about making better choices one step at a time.</p>
+                        <p>Based on your answers, we recommend focusing on these basics first:</p>
+                        <ul>
+                            <li>Traveling slower and staying longer in each destination</li>
+                            <li>Saying no to single-use plastics during your travels</li>
+                            <li>Respecting wildlife by keeping your distance and not feeding animals</li>
+                            <li>Learning a few phrases in the local language to connect with residents</li>
+                        </ul>
+                    `;
+                }
+                
+                // Send email (simulated in this prototype)
+                console.log(`Would send email to ${userEmail} with results`);
+            }
+            
+            function resetQuiz() {
+                // Reset all variables
+                currentQuestion = 0;
+                userScore = 0;
+                userEmail = '';
+                userAnswers = [];
+                
+                // Reset UI
+                questions.forEach((question, index) => {
+                    question.style.display = index === 0 ? 'block' : 'none';
+                    const options = question.querySelectorAll('.option');
+                    options.forEach(option => option.classList.remove('selected'));
+                });
+                
+                emailCapture.style.display = 'none';
+                document.getElementById('userEmail').value = '';
+                nextBtn.style.display = 'block';
+                prevBtn.style.display = 'none';
+                resultsSection.style.display = 'none';
+                document.getElementById('quiz').style.display = 'block';
+                
+                // Reset meter
+                updateMeter(0);
+            }
+        });
+    </script>
+</body>
+</html>
